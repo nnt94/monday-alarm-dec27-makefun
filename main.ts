@@ -6,7 +6,7 @@
 //
 // Candidates considered:
 //  1. Evidence chain v1: alarm dead, keys hidden, shoe resigned, narrator
-//     arrives as the only thing Monday had not eaten yet. (v1 below)
+//     arrives as the only thing Monday had not eaten yet. (v1)
 //  2. Patience as a person: alarm dead, keys in the fridge, patience texts
 //     "running late", narrator arrives as Monday's last surviving witness.
 //  3. Crime-scene report: chalk outline around the snooze button, keys
@@ -18,14 +18,21 @@
 //  6. Inventory loss: Monday repossessed alarm, keys and patience, left a
 //     receipt for one (1) employee, slightly used.
 //
-// v1 mechanism: escalating specific evidence chain (dead alarm -> hidden
-// keys -> resigning shoe) with a survivor twist at the end.
+// Revision 1 reasoning: v1's shoe is random — any object could resign, so
+// the chain feels assembled rather than escalating. The prompt itself
+// names three casualties (alarm, keys, patience), so use exactly those,
+// each worse than the last: the alarm is dead (ordinary), the keys are in
+// the fridge (specific, visual, self-incriminating — only the narrator
+// could have put them there Sunday night), and patience has become a
+// person who texts "running late" like a coworker who will also be late.
+// The twist then reframes the whole excuse as a disaster report: the
+// narrator is not late, they are Monday's last surviving witness.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "My alarm died, my keys hid, and my left shoe resigned, so I arrived as the only employee Monday hadn't eaten yet.";
+  "First my alarm died, then my keys turned up in the fridge, then my patience texted 'running late' — so I arrived as Monday's last surviving witness.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -35,7 +42,9 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) throw new Error("gate: only white space");
   if (/[\r\n]/.test(text)) throw new Error("gate: not a single line");
-  for (const piece of ["alarm died", "keys hid", "shoe resigned", "hadn't eaten yet"]) {
+  // Mechanism pieces: the three named casualties in escalating order, the
+  // fridge detail, patience's text, and the surviving-witness twist.
+  for (const piece of ["alarm died", "keys turned up in the fridge", "patience texted 'running late'", "last surviving witness"]) {
     if (!text.includes(piece)) throw new Error(`mechanism piece missing: ${piece}`);
   }
 }
